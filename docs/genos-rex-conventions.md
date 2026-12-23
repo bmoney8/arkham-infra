@@ -43,7 +43,6 @@ Avoid interactive TUIs in shared blocks. Use ordinary shell commands, explicit c
 
 Rex is Genos-only; it is not available on Psykos or Windows. The verified Genos service is local-only (Unix-socket/peer-credential access), so all pi/opencode bots running as `ubuntu` share one server and have no per-bot isolation. Keep Tailnet serving off and do not add Rex hosts unless the owner explicitly approves a change.
 
-<!-- CORNELIA INFRA FINDINGS -->
 
 **Verified current state (proposal only; do not change it from this convention):** `/usr/bin/rex` is v1.0.1 (API revision 31). Use `rex whoami --json` or `rex server status` to identify it; `rex --version` is not a valid check. Its user service runs as `ubuntu`; user lingering lets it survive logout and agent restarts, but the service is disabled and will not auto-start after a full reboot. If reboot persistence is needed, propose the supported owner-gated `rex server install` change rather than making it.
 
